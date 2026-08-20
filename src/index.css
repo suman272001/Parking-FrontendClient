@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: #14161a;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(47, 111, 237, 0.10), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(255, 199, 44, 0.06), transparent 40%);
+}
+
+::selection {
+  background: #ffc72c;
+  color: #14161a;
+}
+
+/* Visible keyboard focus, kept consistent across all interactive elements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #ffc72c;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.perspective-1500 {
+  perspective: 1500px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Painted-line divider used sparingly as a section rule */
+.hazard-rule {
+  height: 3px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffc72c,
+    #ffc72c 10px,
+    #14161a 10px,
+    #14161a 20px
+  );
+  opacity: 0.5;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #33393f;
+  border-radius: 999px;
+}
